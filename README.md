@@ -2,7 +2,7 @@
 
 **An Explainable AI Platform for Pre-Match Cricket Intelligence with Accessible Voice-Based Analysis**
 
-PitchIQ analyses an upcoming T20 match from several independent angles (pitch behaviour, weather,
+PitchIQ analyses an upcoming IPL (T20) match from several independent angles (pitch behaviour, weather,
 venue history, teams and players), fuses those findings into one explainable pre-match report with
 confidence and uncertainty, and lets users explore it through a grounded conversational assistant.
 Users can complete the whole workflow by voice, so the platform is usable by visually impaired users.
@@ -50,7 +50,19 @@ Requires Python 3.11–3.13.
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+pip install -e .
 ```
+
+## Building the data
+
+```bash
+python -m pitchiq.data.download   # Cricsheet IPL JSON + Venue Register into data/raw/
+python -m pitchiq.data.build      # clean Parquet tables into data/processed/
+python -m pitchiq.data.quality    # integrity checks + docs/data_quality_report.md
+pytest
+```
+
+Scope: IPL matches, 2008 onwards.
 
 ## Data sources
 

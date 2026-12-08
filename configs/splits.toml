@@ -1,0 +1,13 @@
+# Chronological splits by IPL season. Models never see a later season during training.
+#
+# The Impact Player rule (substitutions tagged "impact_player" in Cricsheet data) starts in 2023 and
+# changed scoring patterns, so validation and test both sit inside the impact-player era.
+# Training includes 2023 so the model has seen at least one impact-player season.
+
+[splits]
+train = [2008, 2023]       # inclusive season range
+validation = [2024, 2024]
+test = [2025, 2026]
+
+[eras]
+impact_player_from = 2023
