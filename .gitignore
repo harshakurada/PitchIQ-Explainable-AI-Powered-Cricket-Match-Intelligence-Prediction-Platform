@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data (downloaded or generated, never committed)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Models and experiment tracking
+models/
+mlruns/
+*.pt
+*.pth
+*.gguf
+*.onnx
+
+# Secrets and local settings
+.env
+*.local.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
